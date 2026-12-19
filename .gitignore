@@ -9,5 +9,3 @@ build/
 local.properties
 *.iml
 /.gradle
-/.gradle
-/.gradle
