@@ -1,1 +1,10 @@
+# Imágenes de cartas (se generan con tools/build-db.ps1)
 /app/src/main/assets/img
+
+# Archivos de Gradle / Android Studio / locales
+.gradle/
+.idea/
+build/
+/app/build/
+local.properties
+*.iml

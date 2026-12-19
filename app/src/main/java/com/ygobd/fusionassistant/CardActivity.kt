@@ -78,6 +78,7 @@ class CardActivity : AppCompatActivity() {
 
         b.btnFav.setOnClickListener { toggleFav() }
         b.btnCombo.setOnClickListener { addToCombo() }
+        b.btnDeck.setOnClickListener { addToDeck() }
         b.btnMoreFuse.setOnClickListener { loadFusions(false) }
         b.btnMoreWays.setOnClickListener { loadWays(false) }
 
@@ -299,6 +300,16 @@ class CardActivity : AppCompatActivity() {
         Toast.makeText(
             this,
             if (added) "Añadida al combinador" else "Ya estaba en el combinador",
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    private fun addToDeck() {
+        val added = AppState.addToDeck(cardId)
+        Toast.makeText(
+            this,
+            if (added) "Añadida al mazo (${AppState.deckIds.size}/${AppState.MAX_DECK})"
+            else "El mazo ya tiene ${AppState.MAX_DECK} cartas",
             Toast.LENGTH_SHORT
         ).show()
     }

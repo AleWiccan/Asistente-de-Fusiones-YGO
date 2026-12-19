@@ -39,7 +39,18 @@ class SearchFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        adapter = CardsAdapter(onClick = { card, _ -> openCard(card.id) })
+        adapter = CardsAdapter(
+            onClick = { card, _ -> openCard(card.id) },
+            actionIcon = R.drawable.ic_star_outline,
+            actionTint = R.color.accent_gold,
+            onAction = { card, pos ->
+                FavStore.toggleCard(card.id)
+                adapter.notifyItemChanged(pos)
+            },
+            dynamicIcon = { card ->
+                if (FavStore.isFavCard(card.id)) R.drawable.ic_star else R.drawable.ic_star_outline
+            }
+        )
         b.list.layoutManager = LinearLayoutManager(requireContext())
         b.list.adapter = adapter
 
@@ -80,6 +91,11 @@ class SearchFragment : Fragment() {
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
         if (!hidden && _b != null) runSearch()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (_b != null && !isHidden) adapter.notifyDataSetChanged()
     }
 
     private fun scheduleSearch() {

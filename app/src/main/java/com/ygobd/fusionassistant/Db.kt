@@ -3,6 +3,7 @@ package com.ygobd.fusionassistant
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
+import androidx.core.content.pm.PackageInfoCompat
 import java.io.File
 
 /**
@@ -23,15 +24,31 @@ object Db {
     @Volatile
     private var db: SQLiteDatabase? = null
 
-    /** Copia el asset la primera vez y abre la base. */
+    /**
+     * Copia el asset la primera vez (y cada vez que cambia la versión de la app,
+     * para que una base de datos actualizada reemplace a la anterior) y abre la base.
+     */
     @Synchronized
     fun init(context: Context) {
         if (db != null) return
         val out = File(context.filesDir, DB_NAME)
-        if (!out.exists() || out.length() == 0L) {
+        val prefs = context.getSharedPreferences("db_meta", Context.MODE_PRIVATE)
+        val appVersion = try {
+            PackageInfoCompat.getLongVersionCode(
+                context.packageManager.getPackageInfo(context.packageName, 0)
+            )
+        } catch (_: Throwable) {
+            0L
+        }
+        val stale = prefs.getLong("copied_version", -1L) != appVersion
+        if (!out.exists() || out.length() == 0L || stale) {
+            val tmp = File(context.filesDir, "$DB_NAME.tmp")
             context.assets.open(ASSET_NAME).use { input ->
-                out.outputStream().use { output -> input.copyTo(output) }
+                tmp.outputStream().use { output -> input.copyTo(output) }
             }
+            if (out.exists()) out.delete()
+            tmp.renameTo(out)
+            prefs.edit().putLong("copied_version", appVersion).apply()
         }
         db = SQLiteDatabase.openDatabase(out.path, null, SQLiteDatabase.OPEN_READONLY)
     }
@@ -77,6 +94,9 @@ object Db {
             return qq(sql, arrayOf(limit.toString()))
         }
         val esc = escapeLike(q).lowercase()
+        // La contraseña se acepta con o sin guiones o espacios (p. ej. 8963-1139).
+        val pwd = escapeLike(q.replace("-", "").replace(" ", ""))
+        val pwdRaw = q.replace("-", "").replace(" ", "")
         val sql = """
             SELECT $CARD_COLS FROM cards
              WHERE (name_key LIKE ? ESCAPE '\' OR name_key LIKE ? ESCAPE '\'
@@ -91,8 +111,8 @@ object Db {
         """.trimIndent()
         return qq(
             sql, arrayOf(
-                "%$esc%", "$esc%", "$q%", q,
-                esc, "$esc%", q,
+                "%$esc%", "$esc%", "$pwd%", pwdRaw,
+                esc, "$esc%", pwdRaw,
                 limit.toString()
             )
         )

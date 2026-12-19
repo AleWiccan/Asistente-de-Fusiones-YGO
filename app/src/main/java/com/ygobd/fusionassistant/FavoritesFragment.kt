@@ -32,7 +32,7 @@ class FavoritesFragment : Fragment() {
         comboAdapter = SavedComboAdapter(
             onLoad = { combo ->
                 AppState.setCombo(combo.ids)
-                (activity as? MainActivity)?.selectTab(2)
+                (activity as? MainActivity)?.selectTab(3)
             },
             onDelete = { combo ->
                 FavStore.deleteCombo(combo.label, combo.ids)
@@ -40,14 +40,14 @@ class FavoritesFragment : Fragment() {
             }
         )
         cardAdapter = CardsAdapter(
-            { card, _ -> openCard(card.id) },
-            R.drawable.ic_star,
-            R.color.accent_gold
-        ) { card, _ ->
-            FavStore.toggleCard(card.id)
-            refresh()
-            true
-        }
+            onClick = { card, _ -> openCard(card.id) },
+            actionIcon = R.drawable.ic_star,
+            actionTint = R.color.accent_gold,
+            onAction = { card, _ ->
+                FavStore.toggleCard(card.id)   // en esta lista, tocar la estrella la quita
+                refresh()
+            }
+        )
 
         b.comboList.layoutManager = LinearLayoutManager(requireContext())
         b.comboList.adapter = comboAdapter

@@ -12,7 +12,6 @@ import com.ygobd.fusionassistant.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private val fragments = arrayOfNulls<Fragment>(5)
     private var currentTab = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,14 +81,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTab(index: Int) {
         currentTab = index
-        val tx = supportFragmentManager.beginTransaction()
+        val fm = supportFragmentManager
+        val tx = fm.beginTransaction()
 
-        for (i in fragments.indices) {
-            val f = fragments[i]
+        // Los fragmentos se buscan por etiqueta: así, tras girar la pantalla, se reutilizan
+        // los que restauró el sistema en vez de crear copias superpuestas.
+        for (i in TAGS.indices) {
+            val f = fm.findFragmentByTag(TAGS[i])
             if (f != null && i != index && !f.isHidden) tx.hide(f)
         }
 
-        val existing = fragments[index]
+        val existing = fm.findFragmentByTag(TAGS[index])
         if (existing == null) {
             val f: Fragment = when (index) {
                 0 -> SearchFragment()
@@ -98,8 +100,7 @@ class MainActivity : AppCompatActivity() {
                 3 -> ComboFragment()
                 else -> FavoritesFragment()
             }
-            fragments[index] = f
-            tx.add(R.id.content, f)
+            tx.add(R.id.content, f, TAGS[index])
         } else {
             tx.show(existing)
         }
@@ -135,5 +136,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val STATE_TAB = "tab"
+        private val TAGS = arrayOf("tab_search", "tab_deck", "tab_hand", "tab_combo", "tab_favs")
     }
 }

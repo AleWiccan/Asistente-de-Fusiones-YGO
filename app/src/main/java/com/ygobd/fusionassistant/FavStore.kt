@@ -73,6 +73,7 @@ object FavStore {
     fun savedCombos(): List<SavedCombo> = combos.toList()
 
     fun saveCombo(label: String, ids: List<Int>) {
+        combos.removeAll { it.ids == ids }   // evita duplicados: la nueva sustituye a la anterior
         combos.add(0, SavedCombo(label, ids.toList()))
         persist()
     }

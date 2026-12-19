@@ -160,7 +160,7 @@ class ComboFragment : Fragment() {
 
         if (ids.size < 2) {
             resultAdapter.submit(emptyList())
-            b.resultInfo.text = "Añade cartas para combinarlas entre sí"
+            b.resultInfo.text = if (ids.size == 1) "Añade otra carta para ver sus fusiones" else "Añade cartas para combinarlas entre sí"
             updateEmpty()
             return
         }

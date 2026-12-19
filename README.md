@@ -12,12 +12,16 @@ para buscar cartas, consultar sus fusiones, hacer búsqueda inversa, guardar fav
 
 | Pestaña | Qué hace |
 | --- | --- |
-| **Buscar** | Búsqueda por nombre o contraseña (con o sin guiones). Filtro **YFM / FL / Ambos**. |
-| **Ficha de carta** | Imagen, tipo, atributo, nivel, ATK/DEF, estrellas, descripción, estadísticas YFM/FL, **fusiones** (con qué carta -> qué resulta), **búsqueda inversa** ("¿cómo consigo esta carta?") y **equipos**. Botones de favorito y de añadir al combinador. |
-| **Combinar** | Selecciona varias cartas y muestra **todas las fusiones posibles entre ellas** (pares), con el resultado y el juego. |
-| **Favoritos** | Cartas favoritas y combinaciones guardadas (persistidas en preferencias). |
+| **Buscar** | Busca en toda la base por nombre o contraseña (con o sin guiones). Filtro **YFM / FL / Ambos**. Toca una carta para ver sus datos y la estrella para marcarla como favorita. |
+| **Mazo** | Guarda tu mazo (hasta **40 cartas**, en el dispositivo). Se añaden buscando por nombre o contraseña (o con "Añadir al mazo" en la ficha) y se quitan con la ✕. |
+| **Mano** | Busca **entre las cartas del mazo y las que salen de fusionarlas** y las agrega a una selección de hasta **10 cartas**. Muestra todas las fusiones disponibles de esa selección (si agregas el resultado de una fusión, ves también sus fusiones en cadena). |
+| **Combinar** | Elige cartas de **toda la base de datos** y muestra todas las fusiones posibles entre ellas. Puedes guardar la combinación. |
+| **Favoritos** | Lista de cartas favoritas y de combinaciones guardadas (tocar una combinación la reabre en *Combinar*). |
+| **Ficha de carta** | Imagen, tipo, atributo, nivel, ATK/DEF, estrellas, descripción, estadísticas YFM/FL, **fusiones**, **búsqueda inversa** ("¿cómo consigo esta carta?") y **equipos**. Botones de favorito, mazo y combinador. |
 
-Extras: tema claro/oscuro automático, paginación ("Ver más"), chips de cartas seleccionadas, iconos de tipo/atributo.
+Extras: tema claro/oscuro automático, paginación ("Ver más"), chips de cartas seleccionadas, iconos de tipo/atributo, filtro de juego global (YFM / FL / Ambos) en todas las pestañas.
+
+> Las imágenes (`app/src/main/assets/img/`) **no se versionan** (están en `.gitignore`): se generan con `tools/build-db.ps1` y deben existir en tu copia local antes de compilar.
 
 ## Estructura
 
@@ -30,8 +34,10 @@ android/
 │  │  ├─ types/             # iconos de tipo (webp)
 │  │  └─ attribute/         # iconos de atributo (webp)
 │  ├─ java/com/ygobd/fusionassistant/
-│  │  ├─ MainActivity.kt    # pestañas Buscar / Combinar / Favoritos
+│  │  ├─ MainActivity.kt    # pestañas Buscar / Mazo / Mano / Combinar / Favoritos
 │  │  ├─ SearchFragment.kt  # búsqueda de cartas
+│  │  ├─ DeckFragment.kt    # mazo (máx. 40)
+│  │  ├─ HandFragment.kt    # mano: selección (máx. 10) desde el mazo y sus fusiones
 │  │  ├─ ComboFragment.kt   # combinador multi-carta
 │  │  ├─ FavoritesFragment.kt
 │  │  ├─ CardActivity.kt    # ficha: fusiones, búsqueda inversa, equipos

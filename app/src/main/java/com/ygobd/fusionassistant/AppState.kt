@@ -4,14 +4,22 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /**
- * Estado compartido por las pantallas: filtro de juego, mazo, mano y campo.
+ * Estado compartido por las pantallas: filtro de juego, mazo (hasta 40 cartas),
+ * selección de la mano (hasta 10 cartas) y selección del combinador.
  */
 object AppState {
+
+    const val MAX_DECK = 40
+    const val MAX_HAND = 10
 
     private const val PREFS = "fusiones_prefs"
     private const val KEY_GAME = "game_filter"
     private const val KEY_COMBO = "combo_ids"
     private const val KEY_DECK = "deck_ids"
+    private const val KEY_HAND = "hand_ids"
+
+    /** Resultado de intentar añadir una carta a la mano. */
+    enum class AddResult { ADDED, FULL, DUPLICATE }
 
     private var prefs: SharedPreferences? = null
 
@@ -19,17 +27,14 @@ object AppState {
     var gameFilter: String = Db.GAME_ALL
         private set
 
-    /** Ids canonicos seleccionados en el combinador, en orden. */
+    /** Ids canónicos seleccionados en el combinador, en orden. */
     val comboIds = ArrayList<Int>()
 
-    /** Ids canonicos en el mazo. Sin limite. */
+    /** Ids canónicos del mazo (máximo [MAX_DECK]). Puede haber copias repetidas. */
     val deckIds = ArrayList<Int>()
 
-    /** Indices del mazo que están actualmente "en mano". Máximo 5. */
-    val handIndices = LinkedHashSet<Int>()
-
-    /** Ids de cartas actualmente en el "campo". Máximo 5. */
-    val fieldIds = ArrayList<Int>()
+    /** Ids de la selección de la mano (máximo [MAX_HAND]): cartas del mazo o fusiones de ellas. */
+    val handIds = ArrayList<Int>()
 
     /** Puesto a true por la ficha de carta para pedir ver el combinador. */
     var wantComboTab = false
@@ -41,15 +46,17 @@ object AppState {
         val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = p
         gameFilter = p.getString(KEY_GAME, Db.GAME_ALL) ?: Db.GAME_ALL
-        
-        p.getString(KEY_COMBO, "")!!.split(",")
-            .mapNotNull { it.trim().toIntOrNull() }
-            .forEach { if (!comboIds.contains(it)) comboIds.add(it) }
 
-        p.getString(KEY_DECK, "")!!.split(",")
-            .mapNotNull { it.trim().toIntOrNull() }
-            .forEach { deckIds.add(it) }
+        parseIds(p.getString(KEY_COMBO, "")).forEach { if (!comboIds.contains(it)) comboIds.add(it) }
+
+        // Un mazo guardado por una versión anterior podía superar el límite.
+        parseIds(p.getString(KEY_DECK, "")).take(MAX_DECK).forEach { deckIds.add(it) }
+
+        parseIds(p.getString(KEY_HAND, "")).take(MAX_HAND).forEach { handIds.add(it) }
     }
+
+    private fun parseIds(raw: String?): List<Int> =
+        (raw ?: "").split(",").mapNotNull { it.trim().toIntOrNull() }
 
     fun gameLabel(): String = when (gameFilter) {
         Db.GAME_YFM -> "YFM"
@@ -109,88 +116,82 @@ object AppState {
         prefs?.edit()?.putString(KEY_COMBO, comboIds.joinToString(","))?.apply()
     }
 
-    // --- deck ---
+    // --- mazo ---
 
     fun deckContains(id: Int) = deckIds.contains(id)
 
-    fun addToDeck(id: Int) {
+    fun deckCount(id: Int) = deckIds.count { it == id }
+
+    fun deckIsFull() = deckIds.size >= MAX_DECK
+
+    /** Devuelve false si el mazo ya tiene [MAX_DECK] cartas. */
+    fun addToDeck(id: Int): Boolean {
+        if (deckIsFull()) return false
         deckIds.add(id)
         persistDeck()
         notifyListeners()
+        return true
     }
 
     fun removeFromDeck(pos: Int) {
         if (pos in 0 until deckIds.size) {
             deckIds.removeAt(pos)
-            val newHand = LinkedHashSet<Int>()
-            for (h in handIndices) {
-                if (h < pos) newHand.add(h)
-                else if (h > pos) newHand.add(h - 1)
-            }
-            handIndices.clear()
-            handIndices.addAll(newHand)
             persistDeck()
             notifyListeners()
         }
     }
 
-    fun toggleHand(pos: Int) {
-        if (handIndices.contains(pos)) {
-            handIndices.remove(pos)
-        } else {
-            if (handIndices.size < 5) {
-                handIndices.add(pos)
-            }
-        }
-        notifyListeners()
-    }
-
-    fun clearHand() {
-        handIndices.clear()
-        notifyListeners()
-    }
-
     fun clearDeck() {
         deckIds.clear()
-        handIndices.clear()
-        fieldIds.clear()
+        handIds.clear()
         persistDeck()
-        notifyListeners()
-    }
-
-    // --- campo ---
-
-    fun addToFieldFromHand(pos: Int) {
-        if (fieldIds.size < 5 && handIndices.contains(pos)) {
-            val id = deckIds[pos]
-            fieldIds.add(id)
-            handIndices.remove(pos)
-            notifyListeners()
-        }
-    }
-
-    fun addFusionToField(resultId: Int, componentIndices: List<Int>) {
-        if (fieldIds.size < 5) {
-            fieldIds.add(resultId)
-            // Eliminar componentes de la mano
-            componentIndices.forEach { handIndices.remove(it) }
-            notifyListeners()
-        }
-    }
-
-    fun removeFromField(index: Int) {
-        if (index in 0 until fieldIds.size) {
-            fieldIds.removeAt(index)
-            notifyListeners()
-        }
-    }
-
-    fun clearField() {
-        fieldIds.clear()
+        persistHand()
         notifyListeners()
     }
 
     private fun persistDeck() {
         prefs?.edit()?.putString(KEY_DECK, deckIds.joinToString(","))?.apply()
+    }
+
+    // --- mano ---
+
+    fun addToHand(id: Int): AddResult {
+        if (handIds.size >= MAX_HAND) return AddResult.FULL
+        // Sólo se pueden tener tantas copias como haya en el mazo (mínimo una: las fusiones).
+        val allowed = maxOf(1, deckCount(id))
+        if (handIds.count { it == id } >= allowed) return AddResult.DUPLICATE
+        handIds.add(id)
+        persistHand()
+        notifyListeners()
+        return AddResult.ADDED
+    }
+
+    /** Quita una copia de la carta [id] de la selección. */
+    fun removeFromHand(id: Int) {
+        val idx = handIds.lastIndexOf(id)
+        if (idx >= 0) {
+            handIds.removeAt(idx)
+            persistHand()
+            notifyListeners()
+        }
+    }
+
+    fun clearHand() {
+        if (handIds.isEmpty()) return
+        handIds.clear()
+        persistHand()
+        notifyListeners()
+    }
+
+    /** Descarta de la mano las cartas que ya no se pueden obtener con el mazo actual. */
+    fun retainHand(valid: Set<Int>) {
+        if (handIds.removeAll { it !in valid }) {
+            persistHand()
+            notifyListeners()
+        }
+    }
+
+    private fun persistHand() {
+        prefs?.edit()?.putString(KEY_HAND, handIds.joinToString(","))?.apply()
     }
 }

@@ -7,20 +7,26 @@
     <string name="tab_combo">Combinar</string>
     <string name="tab_favs">Favoritos</string>
 
-    <string name="deck_count">Mazo: %1$d cartas</string>
-    <string name="hand_count">En mano: %1$d/5</string>
-    <string name="field_count">En campo: %1$d/5</string>
-    <string name="deck_hint">Añadir carta al mazo…</string>
-    <string name="hand_search_hint">Buscar en el mazo…</string>
-    <string name="deck_empty">Busca cartas para armar tu mazo</string>
-    <string name="deck_instr">Tu Mazo (mantén para quitar):</string>
-    <string name="hand_instr">Tu Mano (toca para campo):</string>
-    <string name="field_instr">Campo (doble toque para quitar):</string>
-    <string name="hand_fusions">Fusiones posibles (Mano + Campo)</string>
-    <string name="hand_no_fusions">No hay fusiones posibles con estas cartas</string>
-    <string name="hand_draw_instr">Busca arriba para añadir cartas de tu mazo a la mano</string>
-    <string name="btn_clear_hand">Limpiar Mano</string>
-    <string name="btn_clear_deck">Limpiar Mazo</string>
+    <string name="deck_count">Mazo: %1$d/%2$d cartas</string>
+    <string name="deck_hint">Añadir carta al mazo (nombre o contraseña)…</string>
+    <string name="deck_empty">Tu mazo está vacío.\nBusca arriba para añadir hasta 40 cartas.</string>
+    <string name="deck_full">El mazo ya tiene %1$d cartas</string>
+    <string name="deck_added">%1$s añadida al mazo</string>
+    <string name="btn_clear_deck">Vaciar mazo</string>
+
+    <string name="hand_count">Selección: %1$d/%2$d</string>
+    <string name="hand_search_hint">Buscar en tu mazo y sus fusiones…</string>
+    <string name="hand_empty_chips">Busca cartas de tu mazo o de sus fusiones para elegirlas</string>
+    <string name="hand_search_none">Ninguna carta del mazo ni de sus fusiones coincide</string>
+    <string name="hand_in_deck">En el mazo</string>
+    <string name="hand_by_fusion">Fusión: %1$s + %2$s</string>
+    <string name="hand_full">La selección ya tiene %1$d cartas</string>
+    <string name="hand_duplicate">Esa carta ya está en la selección</string>
+    <string name="hand_no_deck">Primero arma tu mazo en la pestaña Mazo.</string>
+    <string name="hand_need_two">Elige al menos 2 cartas para ver sus fusiones.</string>
+    <string name="hand_no_fusions">Ninguna combinación de la selección produce una fusión con este filtro.</string>
+    <string name="hand_fusions_count">%1$d fusión(es) posibles · %2$s</string>
+    <string name="btn_clear_hand">Vaciar selección</string>
 
     <string name="search_hint">Buscar carta por nombre o contraseña…</string>
     <string name="combo_search_hint">Añadir carta a la combinación…</string>
@@ -40,6 +46,7 @@
     <string name="btn_save">Guardar</string>
     <string name="btn_load_more">Ver más</string>
     <string name="btn_add_combo">Añadir al combinador</string>
+    <string name="btn_add_deck">Añadir al mazo</string>
     <string name="btn_fav_add">Añadir a favoritos</string>
     <string name="btn_fav_del">Quitar de favoritos</string>
 

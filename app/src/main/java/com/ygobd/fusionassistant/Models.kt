@@ -74,3 +74,13 @@ data class SavedCombo(
     val label: String,
     val ids: List<Int>
 )
+
+/**
+ * Carta que se puede añadir a la mano: una carta del mazo, o una carta que se
+ * obtiene fusionando dos cartas del mazo ([recipes] guarda esas fusiones).
+ */
+data class HandOption(
+    val card: CardLite,
+    val inDeck: Boolean,
+    val recipes: List<ComboHit>
+)

@@ -169,6 +169,13 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/btnDeck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_add_deck"
+                android:textSize="13sp" />
+
             <TextView
                 style="@style/SectionTitle"
                 android:layout_width="match_parent"

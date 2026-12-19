@@ -20,7 +20,9 @@ class CardsAdapter(
     private var actionTint: Int? = null,
     private val onAction: ((CardLite, Int) -> Unit)? = null,
     private val onLongClick: ((CardLite, Int) -> Unit)? = null,
-    private val isSelected: ((CardLite, Int) -> Boolean)? = null
+    private val isSelected: ((CardLite, Int) -> Boolean)? = null,
+    /** Si se indica, decide el icono de la acción para cada carta (p. ej. estrella llena o vacía). */
+    private val dynamicIcon: ((CardLite) -> Int)? = null
 ) : RecyclerView.Adapter<CardsAdapter.VH>() {
 
     private val items = ArrayList<CardLite>()
@@ -57,7 +59,7 @@ class CardsAdapter(
             else ContextCompat.getColor(ctx, android.R.color.transparent)
         )
 
-        val icon = actionIcon
+        val icon = dynamicIcon?.invoke(card) ?: actionIcon
         if (icon != null && onAction != null) {
             b.action.visibility = View.VISIBLE
             b.action.setImageResource(icon)
