@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Asistente de Fusiones</string>
+    <string name="tab_search">Buscar</string>
+    <string name="tab_deck">Mazo</string>
+    <string name="tab_hand">Mano</string>
+    <string name="tab_combo">Combinar</string>
+    <string name="tab_favs">Favoritos</string>
+
+    <string name="deck_count">Mazo: %1$d cartas</string>
+    <string name="hand_count">En mano: %1$d/5</string>
+    <string name="field_count">En campo: %1$d/5</string>
+    <string name="deck_hint">Añadir carta al mazo…</string>
+    <string name="hand_search_hint">Buscar en el mazo…</string>
+    <string name="deck_empty">Busca cartas para armar tu mazo</string>
+    <string name="deck_instr">Tu Mazo (mantén para quitar):</string>
+    <string name="hand_instr">Tu Mano (toca para campo):</string>
+    <string name="field_instr">Campo (doble toque para quitar):</string>
+    <string name="hand_fusions">Fusiones posibles (Mano + Campo)</string>
+    <string name="hand_no_fusions">No hay fusiones posibles con estas cartas</string>
+    <string name="hand_draw_instr">Busca arriba para añadir cartas de tu mazo a la mano</string>
+    <string name="btn_clear_hand">Limpiar Mano</string>
+    <string name="btn_clear_deck">Limpiar Mazo</string>
+
+    <string name="search_hint">Buscar carta por nombre o contraseña…</string>
+    <string name="combo_search_hint">Añadir carta a la combinación…</string>
+    <string name="empty_search">Escribe para buscar</string>
+    <string name="no_results">Sin resultados</string>
+    <string name="game_filter_all">Ambos juegos</string>
+    <string name="game_filter_yfm">Sólo YFM</string>
+    <string name="game_filter_fl">Sólo FL</string>
+
+    <string name="sec_fuses_with">Fusiona con</string>
+    <string name="sec_obtained">Cómo conseguirla</string>
+    <string name="sec_equips">Equipos</string>
+    <string name="sec_desc">Descripción</string>
+
+    <string name="btn_combo">Combinar</string>
+    <string name="btn_clear">Limpiar</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_load_more">Ver más</string>
+    <string name="btn_add_combo">Añadir al combinador</string>
+    <string name="btn_fav_add">Añadir a favoritos</string>
+    <string name="btn_fav_del">Quitar de favoritos</string>
+
+    <string name="about_title">Acerca de</string>
+    <string name="about_message">Base de datos de Yu-Gi-Oh! Forbidden Memories (YFM) y Forbidden Legacy (FL).\n\nLos datos y las imágenes provienen del proyecto ygobd. Todo funciona sin conexión.\n\nCreado por AleWiccan</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta clara -->
+    <color name="brand">#3F51B5</color>
+    <color name="brand_dark">#1A237E</color>
+    <color name="on_brand">#FFFFFF</color>
+    <color name="accent_gold">#FFC107</color>
+
+    <color name="bg">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_alt">#EEF0F7</color>
+    <color name="divider">#E2E4EC</color>
+
+    <color name="text_primary">#1B1B20</color>
+    <color name="text_secondary">#6A6A75</color>
+    <color name="text_disabled">#A5A5B0</color>
+
+    <color name="badge_text">#FFFFFF</color>
+    <color name="icon_tint">#6A6A75</color>
+    <color name="icon_tint_selected">#3F51B5</color>
+    <color name="selected_bg">#403F51B5</color>
+</resources>
