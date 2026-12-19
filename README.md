@@ -25,8 +25,8 @@ Extras: tema claro/oscuro automático, paginación ("Ver más"), chips de cartas
 android/
 ├─ app/src/main/
 │  ├─ assets/
-│  │  ├─ fusion.db          # base normalizada (5,6 MB)
-│  │  ├─ img/               # 1.367 jpg de carta
+│  │  ├─ fusion.db          # base normalizada
+│  │  ├─ img/               # jpg/webp de las cartas
 │  │  ├─ types/             # iconos de tipo (webp)
 │  │  └─ attribute/         # iconos de atributo (webp)
 │  ├─ java/com/ygobd/fusionassistant/
@@ -81,10 +81,10 @@ powershell -ExecutionPolicy Bypass -File android\tools\make-icon.ps1   # opciona
 
 | Tabla | Contenido |
 | --- | --- |
-| `cards` | 1.439 cartas canónicas (una por nombre): `id, name, name_key, description, type, attribute, level, attack, defense, star1, star2, password, games, v_yfm, v_fl, img` |
-| `variants` | 2.132 variantes originales (para estadísticas YFM/FL cuando difieren) |
-| `fusions` | 74.832 fusiones unificadas `(m1, m2, result, games)` con `m1 <= m2`; `games` in `YFM / FL` |
-| `equipping` | 4.041 equipos `(equip, equipped)` |
+| `cards` | cartas canónicas (una por nombre): `id, name, name_key, description, type, attribute, level, attack, defense, star1, star2, password, games, v_yfm, v_fl, img` |
+| `variants` | variantes originales (para estadísticas YFM/FL cuando difieren) |
+| `fusions` | fusiones unificadas `(m1, m2, result, games)` con `m1 <= m2`; `games` in `YFM / FL` |
+| `equipping` | equipos `(equip, equipped)` |
 | `meta` | conteos y versión |
 | `cardmap` | mapa `games, orig_id -> card id` |
 
@@ -97,5 +97,5 @@ adb install -r android\app\build\outputs\apk\debug\app-debug.apk
 ## Notas sobre los datos
 
 - La app es fiel a `data/YFM.db`: por ejemplo, **Blue-Eyes White Dragon tiene 0 fusiones YFM** en esa base (solo FL), porque el volcado YFM del sitio no incluye filas para esa carta como material. No es un fallo de la app.
-- 91 cartas no tienen imagen (se muestra un marcador).
+- Las cartas que no tienen imagen (se muestra un marcador).
 - Los iconos de `types/` incluyen `Field`, `spell continuous` y `trap continuous`; `attribute/` incluye `DIVINE`.
