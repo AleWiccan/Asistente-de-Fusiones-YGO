@@ -41,9 +41,18 @@ class CardActivity : AppCompatActivity() {
 
     private val filterListener: () -> Unit = {
         if (alive && card != null) {
+            variantIndexFor(AppState.gameFilter)?.let { selectedVariant = it }
+            renderVariantBar()
+            renderStats()
             loadFusions(true)
             loadWays(true)
         }
+    }
+
+    /** Índice de la variante (YFM / FL) que corresponde al filtro de juego; null si es "Ambos" o no existe. */
+    private fun variantIndexFor(game: String): Int? {
+        if (game == Db.GAME_ALL) return null
+        return variants.indexOfFirst { it.game == game }.takeIf { it >= 0 }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -118,7 +127,7 @@ class CardActivity : AppCompatActivity() {
                 } else {
                     vs
                 }
-                selectedVariant = 0
+                selectedVariant = variantIndexFor(AppState.gameFilter) ?: 0
                 renderHeader()
                 renderEquips(equips.first, equips.second)
                 loadFusions(true)
