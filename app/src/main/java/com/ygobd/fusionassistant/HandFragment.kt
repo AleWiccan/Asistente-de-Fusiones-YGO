@@ -129,7 +129,7 @@ class HandFragment : Fragment() {
                 renderChips(handCards)
                 fusionAdapter.submit(hits)
 
-                vb.handCount.text = getString(R.string.hand_count, hand.size, AppState.MAX_HAND)
+                vb.handCount.text = getString(R.string.hand_count, hand.size, AppState.MAX_HAND, AppState.gameLabel())
                 vb.btnClearHand.isEnabled = hand.isNotEmpty()
 
                 if (hits.isEmpty()) {

@@ -89,7 +89,7 @@ class DeckFragment : Fragment() {
     private fun refreshAll() {
         val ids = AppState.deckIds.toList()
 
-        b.deckCount.text = getString(R.string.deck_count, ids.size, AppState.MAX_DECK)
+        b.deckCount.text = getString(R.string.deck_count, ids.size, AppState.MAX_DECK, AppState.gameLabel())
         b.btnClearDeck.isEnabled = ids.isNotEmpty()
         updateEmpty()
 
@@ -121,7 +121,7 @@ class DeckFragment : Fragment() {
         }
         Toast.makeText(
             requireContext(),
-            getString(R.string.deck_added, card.name),
+            getString(R.string.deck_added, card.name, AppState.gameLabel()),
             Toast.LENGTH_SHORT
         ).show()
         b.searchInput.setText("")

@@ -13,8 +13,8 @@ para buscar cartas, consultar sus fusiones, hacer búsqueda inversa, guardar fav
 | Pestaña | Qué hace |
 | --- | --- |
 | **Buscar** | Busca en toda la base por nombre o contraseña (con o sin guiones). Filtro **YFM / FL / Ambos**. Toca una carta para ver sus datos y la estrella para marcarla como favorita. |
-| **Mazo** | Guarda tu mazo (hasta **40 cartas**, en el dispositivo). Se añaden buscando por nombre o contraseña (o con "Añadir al mazo" en la ficha) y se quitan con la ✕. |
-| **Mano** | Busca **entre las cartas del mazo y las que salen de fusionarlas** y las agrega a una selección de hasta **10 cartas**. Muestra todas las fusiones disponibles de esa selección (si agregas el resultado de una fusión, ves también sus fusiones en cadena). |
+| **Mazo** | Guarda tu mazo (hasta **40 cartas**, en el dispositivo). Hay **un mazo por cada opción del selector de juego** (YFM, FL y Ambos). Se añaden buscando por nombre o contraseña (o con "Añadir al mazo" en la ficha) y se quitan con la ✕. |
+| **Mano** | Busca **entre las cartas del mazo y las que salen de fusionarlas** y las agrega a una selección de hasta **10 cartas**. La mano también es independiente por juego. Muestra todas las fusiones disponibles de esa selección (si agregas el resultado de una fusión, ves también sus fusiones en cadena). |
 | **Combinar** | Elige cartas de **toda la base de datos** y muestra todas las fusiones posibles entre ellas. Puedes guardar la combinación. |
 | **Favoritos** | Lista de cartas favoritas y de combinaciones guardadas (tocar una combinación la reabre en *Combinar*). |
 | **Ficha de carta** | Imagen, tipo, atributo, nivel, ATK/DEF, estrellas, descripción, estadísticas YFM/FL, **fusiones**, **búsqueda inversa** ("¿cómo consigo esta carta?") y **equipos**. Botones de favorito, mazo y combinador. |

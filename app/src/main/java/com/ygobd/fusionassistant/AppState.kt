@@ -15,8 +15,11 @@ object AppState {
     private const val PREFS = "fusiones_prefs"
     private const val KEY_GAME = "game_filter"
     private const val KEY_COMBO = "combo_ids"
-    private const val KEY_DECK = "deck_ids"
+    private const val KEY_DECK = "deck_ids"   // clave antigua (un solo mazo): se migra a "Ambos"
     private const val KEY_HAND = "hand_ids"
+
+    private fun deckKey(game: String) = "deck_ids_$game"
+    private fun handKey(game: String) = "hand_ids_$game"
 
     /** Resultado de intentar añadir una carta a la mano. */
     enum class AddResult { ADDED, FULL, DUPLICATE }
@@ -30,11 +33,16 @@ object AppState {
     /** Ids canónicos seleccionados en el combinador, en orden. */
     val comboIds = ArrayList<Int>()
 
-    /** Ids canónicos del mazo (máximo [MAX_DECK]). Puede haber copias repetidas. */
-    val deckIds = ArrayList<Int>()
+    // Un mazo y una mano independientes por cada opción del selector de juego (YFM, FL y Ambos).
+    private val games = listOf(Db.GAME_ALL, Db.GAME_YFM, Db.GAME_FL)
+    private val decks = games.associateWith { ArrayList<Int>() }
+    private val hands = games.associateWith { ArrayList<Int>() }
 
-    /** Ids de la selección de la mano (máximo [MAX_HAND]): cartas del mazo o fusiones de ellas. */
-    val handIds = ArrayList<Int>()
+    /** Ids canónicos del mazo del juego seleccionado (máximo [MAX_DECK]). Puede haber copias repetidas. */
+    val deckIds: ArrayList<Int> get() = decks.getValue(gameFilter)
+
+    /** Selección de la mano del juego seleccionado (máximo [MAX_HAND]): cartas del mazo o fusiones de ellas. */
+    val handIds: ArrayList<Int> get() = hands.getValue(gameFilter)
 
     /** Puesto a true por la ficha de carta para pedir ver el combinador. */
     var wantComboTab = false
@@ -49,10 +57,13 @@ object AppState {
 
         parseIds(p.getString(KEY_COMBO, "")).forEach { if (!comboIds.contains(it)) comboIds.add(it) }
 
-        // Un mazo guardado por una versión anterior podía superar el límite.
-        parseIds(p.getString(KEY_DECK, "")).take(MAX_DECK).forEach { deckIds.add(it) }
-
-        parseIds(p.getString(KEY_HAND, "")).take(MAX_HAND).forEach { handIds.add(it) }
+        for (g in games) {
+            // Los datos de la versión anterior (un solo mazo) pasan al espacio "Ambos".
+            val legacyDeck = if (g == Db.GAME_ALL) p.getString(KEY_DECK, "") else ""
+            val legacyHand = if (g == Db.GAME_ALL) p.getString(KEY_HAND, "") else ""
+            parseIds(p.getString(deckKey(g), legacyDeck)).take(MAX_DECK).forEach { decks.getValue(g).add(it) }
+            parseIds(p.getString(handKey(g), legacyHand)).take(MAX_HAND).forEach { hands.getValue(g).add(it) }
+        }
     }
 
     private fun parseIds(raw: String?): List<Int> =
@@ -150,7 +161,7 @@ object AppState {
     }
 
     private fun persistDeck() {
-        prefs?.edit()?.putString(KEY_DECK, deckIds.joinToString(","))?.apply()
+        prefs?.edit()?.putString(deckKey(gameFilter), deckIds.joinToString(","))?.apply()
     }
 
     // --- mano ---
@@ -192,6 +203,6 @@ object AppState {
     }
 
     private fun persistHand() {
-        prefs?.edit()?.putString(KEY_HAND, handIds.joinToString(","))?.apply()
+        prefs?.edit()?.putString(handKey(gameFilter), handIds.joinToString(","))?.apply()
     }
 }

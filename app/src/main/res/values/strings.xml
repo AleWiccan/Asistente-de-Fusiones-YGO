@@ -7,14 +7,14 @@
     <string name="tab_combo">Combinar</string>
     <string name="tab_favs">Favoritos</string>
 
-    <string name="deck_count">Mazo: %1$d/%2$d cartas</string>
+    <string name="deck_count">Mazo %3$s: %1$d/%2$d cartas</string>
     <string name="deck_hint">Añadir carta al mazo (nombre o contraseña)…</string>
     <string name="deck_empty">Tu mazo está vacío.\nBusca arriba para añadir hasta 40 cartas.</string>
     <string name="deck_full">El mazo ya tiene %1$d cartas</string>
-    <string name="deck_added">%1$s añadida al mazo</string>
+    <string name="deck_added">%1$s añadida al mazo %2$s</string>
     <string name="btn_clear_deck">Vaciar mazo</string>
 
-    <string name="hand_count">Selección: %1$d/%2$d</string>
+    <string name="hand_count">Selección %3$s: %1$d/%2$d</string>
     <string name="hand_search_hint">Buscar en tu mazo y sus fusiones…</string>
     <string name="hand_empty_chips">Busca cartas de tu mazo o de sus fusiones para elegirlas</string>
     <string name="hand_search_none">Ninguna carta del mazo ni de sus fusiones coincide</string>
