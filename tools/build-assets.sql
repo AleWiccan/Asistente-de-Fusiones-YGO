@@ -6,7 +6,7 @@
 -- =====================================================================
 .bail on
 
-ATTACH DATABASE 'D:/Programas/Servidor/htdocs/ygobd/android/app/src/main/assets/fusion.db' AS out;
+ATTACH DATABASE 'app/src/main/assets/fusion.db' AS out;
 
 BEGIN;
 

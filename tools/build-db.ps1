@@ -7,19 +7,22 @@
 #  Uso:  powershell -ExecutionPolicy Bypass -File android\tools\build-db.ps1
 # =====================================================================
 param(
-    [string]$SiteDir = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path,
+    [string]$SiteDir = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
     [string]$SdkDir  = 'D:\Programas\AndroidSDK'
 )
 
 $ErrorActionPreference = 'Stop'
 
 $sqlite  = Join-Path $SdkDir 'platform-tools\sqlite3.exe'
-$srcDb   = Join-Path $SiteDir 'data\YFM.db'
-$imgSrc  = Join-Path $SiteDir 'images'
+$srcDb   = Join-Path $SiteDir 'tools\data\YFM.db'
+$imgSrc  = Join-Path $SiteDir 'tools\images'
 $tools   = $PSScriptRoot
-$assets  = Join-Path $SiteDir 'android\app\src\main\assets'
+$assets  = Join-Path $SiteDir 'app\src\main\assets'
 $outDb   = Join-Path $assets 'fusion.db'
 $keysTxt = Join-Path $tools  'imgkeys.txt'
+
+# Asegurar que trabajamos desde la raíz del proyecto para que las rutas relativas en el SQL funcionen
+Push-Location $SiteDir
 
 if (-not (Test-Path $sqlite)) { throw "No se encuentra sqlite3.exe en $sqlite" }
 if (-not (Test-Path $srcDb))  { throw "No se encuentra la base del sitio en $srcDb" }
@@ -34,12 +37,15 @@ Write-Host ("     {0} imagenes" -f $keys.Count)
 
 Write-Host '==> 2/5  Generando fusion.db (fusiones normalizadas)...'
 if (Test-Path $outDb) { Remove-Item $outDb -Force }
-& $sqlite $srcDb ".read $($tools -replace '\\','/')/build-assets.sql"
+$sqlAssets = (Join-Path $tools 'build-assets.sql').Replace('\','/')
+& $sqlite $srcDb ".read '$sqlAssets'"
 if ($LASTEXITCODE -ne 0) { throw "Fallo build-assets.sql" }
 
 Write-Host '==> 3/5  Anadiendo claves de imagen a fusion.db...'
-& $sqlite $outDb ".read $($tools -replace '\\','/')/build-images.sql"
+$sqlImages = (Join-Path $tools 'build-images.sql').Replace('\','/')
+& $sqlite $outDb ".read '$sqlImages'"
 if ($LASTEXITCODE -ne 0) { throw "Fallo build-images.sql" }
+
 
 Write-Host '==> 4/5  Copiando imagenes de carta a assets/img ...'
 $imgOut = Join-Path $assets 'img'

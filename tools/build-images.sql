@@ -6,7 +6,7 @@
 .bail on
 
 CREATE TABLE IF NOT EXISTS imgkeys(pwd TEXT PRIMARY KEY);
-.import --skip 0 D:/Programas/Servidor/htdocs/ygobd/android/tools/imgkeys.txt imgkeys
+.import --skip 0 tools/imgkeys.txt imgkeys
 
 ALTER TABLE cards ADD COLUMN img TEXT;
 

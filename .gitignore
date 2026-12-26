@@ -9,3 +9,5 @@ local.properties
 *.iml
 
 /.gradle
+/tools/data
+/tools/images

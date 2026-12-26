@@ -12,7 +12,7 @@ android {
         minSdk 21
         targetSdk 33
         versionCode 8
-        versionName "5.1"
+        versionName "5.2"
 
         // Asegura compatibilidad con procesadores antiguos y modernos
         multiDexEnabled true
